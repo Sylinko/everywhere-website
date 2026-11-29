@@ -11,6 +11,8 @@
     "start": "vite preview --port 3000",
     "types:check": "pnpm cf-typegen && fumadocs-mdx && tsr generate && tsc --noEmit",
     "test": "tsx --test test/*.test.ts",
+    "test:workers": "vitest run",
+    "test:harness": "pnpm build && node --test test/harness/catalog.test.mjs",
     "test:markdown": "tsx scripts/check-markdown.ts",
     "lint": "eslint components lib scripts src eslint.config.mjs mdx-components.tsx source.config.ts vite.config.ts",
     "postinstall": "fumadocs-mdx",
@@ -44,6 +46,7 @@
   },
   "devDependencies": {
     "@cloudflare/vite-plugin": "1.70.1",
+    "@cloudflare/vitest-plugin": "1.9.1",
     "@cloudflare/workers-types": "^5.20261123.1",
     "@fontsource/noto-sans-sc": "5.3.1",
     "@tailwindcss/vite": "4.3.5",
@@ -63,6 +66,7 @@
     "typescript": "npm:@typescript/typescript6@^6.0.2",
     "typescript-eslint": "^8.73.0",
     "vite": "8.3.8",
+    "vitest": "5.1.1",
     "wrangler": "^4.166.0"
   },
   "packageManager": "pnpm@12.21.0",

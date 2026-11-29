@@ -17,6 +17,16 @@ Page URLs start with `/en` or `/zh`. If the prefix is missing, the site redirect
 
 ## Build and verify
 
+Run `pnpm test` for the site tests and `pnpm test:workers` for the pricing
+catalog. The latter calls a local Gateway RPC binding in the Workers runtime;
+it does not need a running AI Gateway or Cloudflare credentials.
+
+To check the deployed site's contract with the real Gateway, install the
+dependencies in this checkout and the sibling `everywhere-ai-gateway` checkout.
+Run `pnpm test:harness` here. It rebuilds the site, then Wrangler serves the
+site and bundles the Gateway locally; the test requests `/api/models` and a
+generated Markdown asset. It does not need a database or an AI provider.
+
 ```sh
 pnpm types:check
 pnpm build
