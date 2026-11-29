@@ -38,10 +38,10 @@ export type UsageLimitContent = {
   headers: {
     plan: string;
     fiveHour: string;
-    sevenDay: string;
     ratio: string;
   };
-  estimationNote: string;
+  windowNote: string;
+  fallbackNote: string;
 };
 
 // Pricing Plans & i18n
@@ -54,14 +54,13 @@ type PaidPlanData = {
   price: string;
   credits: string;
   shortCredits: string;
+  monthlyCredits: number;
   freeWebSearchCount: string;
   modelAccessLabel: LocalizedText;
   usageLimitLabel: LocalizedText;
-  ratio: number;
-  fiveHourRequests: number;
-  sevenDayRequests: number;
   fiveHourCredits: number;
-  sevenDayCredits: number;
+  fiveHourSharePercent: number;
+  fiveHourRatio: number;
 };
 
 type PlanData = {
@@ -85,7 +84,6 @@ const paidPlans = {
     monthlyDisplayCredits: 8_000_000,
     freeWebSearchLimit: 150,
     fiveHourCredits: 2_400_000,
-    sevenDayCredits: 8_000_000,
   },
   plus: {
     displayPriceUsd: 20,
@@ -93,7 +91,6 @@ const paidPlans = {
     monthlyDisplayCredits: 16_000_000,
     freeWebSearchLimit: 400,
     fiveHourCredits: 5_600_000,
-    sevenDayCredits: 16_000_000,
   },
   pro: {
     displayPriceUsd: 60,
@@ -101,7 +98,6 @@ const paidPlans = {
     monthlyDisplayCredits: 48_000_000,
     freeWebSearchLimit: 1_500,
     fiveHourCredits: 24_000_000,
-    sevenDayCredits: 48_000_000,
   },
 };
 
@@ -114,19 +110,18 @@ const requests = (credits: number, perRequest: number) =>
 
 function figures(tier: PaidTier) {
   const p = paidPlans[tier];
-  const { fiveHourCredits: five, sevenDayCredits: seven } = p;
+  const { fiveHourCredits: five, monthlyDisplayCredits: monthly } = p;
   return {
     price: '$' + p.displayPriceUsd,
-    credits: formatNumber(p.monthlyDisplayCredits),
+    credits: formatNumber(monthly),
     shortCredits: new Intl.NumberFormat('en-US', {
       notation: 'compact',
-    }).format(p.monthlyDisplayCredits),
+    }).format(monthly),
+    monthlyCredits: monthly,
     freeWebSearchCount: formatNumber(p.freeWebSearchLimit),
     fiveHourCredits: five,
-    sevenDayCredits: seven,
-    fiveHourRequests: requests(five, lunaCreditsPerRequest),
-    sevenDayRequests: requests(seven, lunaCreditsPerRequest),
-    ratio: seven / paidPlans.starter.sevenDayCredits,
+    fiveHourSharePercent: Math.round((five / monthly) * 100),
+    fiveHourRatio: five / paidPlans.starter.fiveHourCredits,
   };
 }
 
@@ -314,15 +309,16 @@ export const pricingContent: Record<
     usageLimit: {
       title: 'Usage Limits',
       intro:
-        'On top of the monthly credits included in the plans, for higher-cost models, usage is balanced through 5-hour and 7-day rolling windows.',
+        'On top of the monthly credits included in your plan, higher-cost models use a 5-hour reset window to balance short-term burst usage.',
       headers: {
         plan: 'Plan',
-        fiveHour: '5-Hour Window',
-        sevenDay: '7-Day Window',
+        fiveHour: '5-Hour Limit',
         ratio: 'Relative Ratio',
       },
-      estimationNote:
-        'Request counts are estimated at GPT-6 Luna prices, using 2,000 uncached input tokens, 12,000 cached input tokens and 240 output tokens per request. GPT-6 Luna is used only as a pricing reference and has no window limit.',
+      windowNote:
+        'Only higher-cost models with window limits count toward this quota. The window starts on your first eligible request and resets automatically after 5 hours.',
+      fallbackNote:
+        'Once the limit is reached, you can keep using “No window limit” models or bonus credits without interruption.',
     },
 
     faq: [
@@ -355,20 +351,19 @@ export const pricingContent: Record<
         group: 'Credits & Usage Limits',
         items: [
           {
-            question: 'What is a rolling window?',
+            question: 'How does the 5-hour reset window work?',
             answer:
-              'In this context, a rolling window is a timed period triggered by your first request. For example, a 5-hour rolling window starts counting from your first valid request and tracks your usage for the next 5 hours. Once this period ends, the window automatically resets and waits for the next request to start a new cycle.',
+              'The 5-hour window starts counting from your first request to a window-limited model and tracks usage over the next 5 hours. Once that period ends, the window automatically resets and waits for your next eligible request to start a new cycle.',
           },
           {
-            question:
-              'Do all models count against the 5-hour and 7-day limits?',
+            question: 'Do all models count against the 5-hour limit?',
             answer:
-              'Not all of them. Some models only consume your monthly credits and do not count against the 5-hour or 7-day rolling window limits. Please refer to the model list above for details.',
+              'No. Models marked “No window limit” only draw from your credit balance and do not count toward the 5-hour window. Bonus credits are also excluded from window limits. Please refer to the model list above for details.',
           },
           {
             question: 'What happens if I reach the usage limit?',
             answer:
-              'When your request volume reaches the 5-hour or 7-day limit, the affected models will pause responses and return a 429 (Too Many Requests) error. Service will resume as soon as the current window ends and resets.',
+              'When you reach the 5-hour limit, window-limited models pause and return a 429 (Too Many Requests) error until the current window resets. In the meantime, you can continue using “No window limit” models or bonus credits.',
           },
         ],
       },
@@ -485,15 +480,16 @@ export const pricingContent: Record<
     usageLimit: {
       title: '用量限制',
       intro:
-        '在方案包含的每月积分基础上，对于成本较高的模型，额度会通过 5 小时和 7 天滚动窗口进行动态平衡。',
+        '在方案包含的每月积分基础上，部分高成本模型设有 5 小时重置窗口，以平衡短时高峰用量。',
       headers: {
         plan: '方案',
-        fiveHour: '5 小时限制',
-        sevenDay: '7 天限制',
+        fiveHour: '5 小时上限',
         ratio: '相对比例',
       },
-      estimationNote:
-        '按 GPT-6 Luna 价格估算，每次请求含 2,000 个未缓存输入 token、12,000 个缓存输入 token 和 240 个输出 token。该模型仅用于价格折算，本身无窗口限制。',
+      windowNote:
+        '仅适用窗口限制的高成本模型计入额度；窗口自首次调用受限模型起计时，5 小时后自动重置。',
+      fallbackNote:
+        '达到上限后，仍可随时切换至「无窗口限制」模型，或使用赠送积分继续对话。',
     },
 
     faq: [
@@ -526,19 +522,19 @@ export const pricingContent: Record<
         group: '积分与用量限制',
         items: [
           {
-            question: '什么是滚动窗口？',
+            question: '5 小时重置窗口如何计时？',
             answer:
-              '滚动窗口会在你首次发起请求时开始计时。例如，5 小时窗口会从你的第一次有效请求起算，持续统计 5 小时内的用量；周期结束后自动重置，并在下次请求时开启新周期。',
+              '窗口会在你首次调用受限模型时开始计时，持续统计随后 5 小时内的用量；周期结束后自动重置，并在下次调用受限模型时开启新周期。',
           },
           {
-            question: '所有模型都会计入 5 小时和 7 天限制吗？',
+            question: '所有模型都会计入 5 小时限制吗？',
             answer:
-              '不是。部分模型仅消耗每月积分余额，不计入 5 小时或 7 天的滚动窗口限制，具体请查看上方的模型列表。',
+              '不是。标注「无窗口限制」的模型仅消耗积分余额，不计入 5 小时重置窗口；赠送积分同样不受窗口限制。具体请查看上方的模型列表。',
           },
           {
             question: '如果触达用量限制会怎样？',
             answer:
-              '当用量达到 5 小时或 7 天上限时，对应模型会暂停响应并返回 429 错误，待当前窗口结束重置后即可恢复使用。',
+              '当用量达到 5 小时上限时，受限模型会暂停响应并返回 429 错误，待当前窗口结束重置后恢复；在此期间你仍可继续使用「无窗口限制」模型或赠送积分。',
           },
         ],
       },

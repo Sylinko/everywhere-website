@@ -297,6 +297,12 @@ export function ModelSupportTable({
 }) {
   const zh = lang === 'zh';
   const hasProOnlyModels = models.some((model) => model.minimumTier === 'pro');
+  const monthlyMultiple = (
+    planData.pro.monthlyCredits / planData.plus.monthlyCredits
+  ).toLocaleString('en-US', { maximumFractionDigits: 1 });
+  const fiveHourMultiple = (
+    planData.pro.fiveHourCredits / planData.plus.fiveHourCredits
+  ).toLocaleString('en-US', { maximumFractionDigits: 1 });
   // Show the models an upgrade unlocks first, without rendering empty plan groups.
   const orderedModels = [...models].sort((a, b) => {
     const rank = { free: 0, starter: 0, plus: 1, pro: 2 };
@@ -391,8 +397,8 @@ export function ModelSupportTable({
             <p>
               {!hasProOnlyModels
                 ? zh
-                  ? `Plus 与 Pro 可用模型相同；Pro 的月度积分和短周期额度均为 Plus 的 ${planData.pro.ratio / planData.plus.ratio} 倍。`
-                  : `Plus and Pro include the same models. Pro has ${planData.pro.ratio / planData.plus.ratio}× the monthly credits and short-term quotas of Plus.`
+                  ? `Plus 与 Pro 可用模型相同；Pro 的月度积分为 Plus 的 ${monthlyMultiple} 倍，5 小时窗口额度约为 Plus 的 ${fiveHourMultiple} 倍。`
+                  : `Plus and Pro include the same models. Pro has ${monthlyMultiple}× the monthly credits and ~${fiveHourMultiple}× the 5-hour window quota of Plus.`
                 : zh
                   ? '更高等级计划包含低等级计划的全部模型。'
                   : 'Higher plans include every model from the plans below.'}
@@ -406,8 +412,8 @@ export function ModelSupportTable({
           />
           <p>
             {zh
-              ? '“无窗口限制”模型仅消耗积分余额，不受 5 小时或 7 天窗口限制。'
-              : '“No window limit” models draw only from your credit balance, without 5-hour or 7-day limits.'}
+              ? '“无窗口限制”模型仅消耗积分余额，不受 5 小时窗口限制。'
+              : '“No window limit” models draw only from your credit balance, without 5-hour window limits.'}
           </p>
         </div>
         <div className="flex items-start gap-2.5">

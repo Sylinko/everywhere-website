@@ -7,7 +7,8 @@ import {
 import {
   Check,
   ChevronDown,
-  Sparkles,
+  Clock,
+  Astroid,
   Calculator,
   Search,
   Banknote,
@@ -97,7 +98,7 @@ export function PricingCard({
               {notes.map((note, noteIdx) => (
                 <span
                   key={noteIdx}
-                  className="text-fd-muted-foreground mt-1 pl-[26px] text-sm whitespace-pre-line"
+                  className="text-fd-muted-foreground mt-1 pl-6.5 text-sm whitespace-pre-line"
                 >
                   {note}
                 </span>
@@ -186,7 +187,7 @@ export function PrimaryPlansSection({
         </h2>
         {planData.saleBadge && (
           <div className="border-brand/20 bg-brand/5 text-brand animate-in fade-in zoom-in inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-sm font-medium duration-500">
-            <Sparkles className="size-3.5" />
+            <Astroid className="size-3.5" />
             <span>{text}</span>
           </div>
         )}
@@ -196,7 +197,7 @@ export function PrimaryPlansSection({
       {promoBanner && (
         <div className="mb-8 flex items-center justify-center">
           <div className="inline-flex items-center gap-2 rounded-full border border-emerald-500/25 bg-emerald-500/10 px-5 py-2 text-sm font-medium text-emerald-700 dark:text-emerald-400">
-            <Sparkles className="size-4" />
+            <Astroid className="size-4" />
             <span>{promoBanner}</span>
           </div>
         </div>
@@ -262,35 +263,27 @@ export function UsageLimitSection({
     {
       id: 'starter',
       name: 'Starter',
-      fiveHourRequests: planData.starter.fiveHourRequests,
-      sevenDayRequests: planData.starter.sevenDayRequests,
       fiveHourCredits: planData.starter.fiveHourCredits,
-      sevenDayCredits: planData.starter.sevenDayCredits,
-      ratio: planData.starter.ratio,
+      fiveHourSharePercent: planData.starter.fiveHourSharePercent,
+      fiveHourRatio: planData.starter.fiveHourRatio,
     },
     {
       id: 'plus',
       name: 'Plus',
-      fiveHourRequests: planData.plus.fiveHourRequests,
-      sevenDayRequests: planData.plus.sevenDayRequests,
       fiveHourCredits: planData.plus.fiveHourCredits,
-      sevenDayCredits: planData.plus.sevenDayCredits,
-      ratio: planData.plus.ratio,
+      fiveHourSharePercent: planData.plus.fiveHourSharePercent,
+      fiveHourRatio: planData.plus.fiveHourRatio,
     },
     {
       id: 'pro',
       name: 'Pro',
-      fiveHourRequests: planData.pro.fiveHourRequests,
-      sevenDayRequests: planData.pro.sevenDayRequests,
       fiveHourCredits: planData.pro.fiveHourCredits,
-      sevenDayCredits: planData.pro.sevenDayCredits,
-      ratio: planData.pro.ratio,
+      fiveHourSharePercent: planData.pro.fiveHourSharePercent,
+      fiveHourRatio: planData.pro.fiveHourRatio,
     },
   ];
-  const maxCapacity = Math.max(...rows.flatMap((row) => [row.ratio]));
+  const maxCapacity = Math.max(...rows.map((row) => row.fiveHourRatio));
 
-  const approxLabel = lang === 'zh' ? '约' : '~';
-  const requestsLabel = lang === 'zh' ? '次请求' : 'requests';
   const creditsLabel = lang === 'zh' ? '积分' : 'credits';
 
   return (
@@ -309,19 +302,13 @@ export function UsageLimitSection({
           <table className="w-full table-fixed text-left text-sm">
             <thead className="text-fd-muted-foreground bg-fd-muted/40 text-xs font-medium uppercase">
               <tr>
-                <th scope="col" className="w-1/5 px-3 py-3 sm:px-6">
+                <th scope="col" className="w-1/4 px-3 py-3 sm:px-6">
                   {content.headers.plan}
                 </th>
-                <th scope="col" className="w-3/10 px-3 py-3 sm:w-1/4 sm:px-4">
+                <th scope="col" className="w-[37.5%] px-3 py-3 sm:px-4">
                   {content.headers.fiveHour}
                 </th>
-                <th scope="col" className="w-3/10 px-3 py-3 sm:w-1/4 sm:px-4">
-                  {content.headers.sevenDay}
-                </th>
-                <th
-                  scope="col"
-                  className="w-1/5 px-2 py-3 sm:w-3/10 sm:px-4 sm:pr-6"
-                >
+                <th scope="col" className="w-[37.5%] px-3 py-3 sm:px-4 sm:pr-6">
                   {content.headers.ratio}
                 </th>
               </tr>
@@ -334,40 +321,26 @@ export function UsageLimitSection({
                   </th>
                   <td className="px-3 py-4 tabular-nums sm:px-4">
                     <span className="block font-medium">
-                      <span className="whitespace-nowrap">
-                        {approxLabel}{' '}
-                        {row.fiveHourRequests.toLocaleString('en-US')}
-                      </span>{' '}
-                      <span className="whitespace-nowrap">{requestsLabel}</span>
-                    </span>
-                    <span className="text-fd-muted-foreground mt-0.5 block">
                       {(row.fiveHourCredits / 1_000_000).toLocaleString(
                         'en-US'
                       )}
                       M {creditsLabel}
                     </span>
-                  </td>
-                  <td className="px-3 py-4 tabular-nums sm:px-4">
-                    <span className="block font-medium">
-                      <span className="whitespace-nowrap">
-                        {approxLabel}{' '}
-                        {row.sevenDayRequests.toLocaleString('en-US')}
-                      </span>{' '}
-                      <span className="whitespace-nowrap">{requestsLabel}</span>
-                    </span>
                     <span className="text-fd-muted-foreground mt-0.5 block">
-                      {(row.sevenDayCredits / 1_000_000).toLocaleString(
-                        'en-US'
-                      )}
-                      M {creditsLabel}
+                      {lang === 'zh'
+                        ? `占月额度的 ${row.fiveHourSharePercent}%`
+                        : `${row.fiveHourSharePercent}% of monthly credits`}
                     </span>
                   </td>
                   <td className="px-3 py-4 sm:px-4 sm:pr-6">
                     <div className="max-w-56">
                       <span className="tabular-nums">
-                        {row.ratio.toLocaleString('en-US')}×
+                        {row.fiveHourRatio.toLocaleString('en-US', {
+                          maximumFractionDigits: 1,
+                        })}
+                        ×
                       </span>
-                      <RatioBar value={row.ratio} max={maxCapacity} />
+                      <RatioBar value={row.fiveHourRatio} max={maxCapacity} />
                     </div>
                   </td>
                 </tr>
@@ -380,9 +353,21 @@ export function UsageLimitSection({
       {/* Notes outside the card */}
       <div className="mt-5 space-y-3">
         <div className="flex items-start gap-2.5">
-          <Calculator className="text-fd-muted-foreground mt-0.5 size-4 shrink-0" />
+          <Clock
+            className="text-fd-muted-foreground mt-0.5 size-4 shrink-0"
+            aria-hidden="true"
+          />
           <p className="text-fd-muted-foreground text-sm">
-            {content.estimationNote}
+            {content.windowNote}
+          </p>
+        </div>
+        <div className="flex items-start gap-2.5">
+          <Astroid
+            className="text-brand mt-0.5 size-4 shrink-0"
+            aria-hidden="true"
+          />
+          <p className="text-fd-muted-foreground text-sm">
+            {content.fallbackNote}
           </p>
         </div>
       </div>
@@ -470,14 +455,14 @@ export function FAQSection({
                   'sm:rounded-l-none sm:border-l-[3px]',
                   activeGroup === idx
                     ? [
-                        'bg-fd-card text-fd-foreground shadow-sm',
-                        'sm:border-l-brand sm:bg-fd-card',
-                      ]
+                      'bg-fd-card text-fd-foreground shadow-sm',
+                      'sm:border-l-brand sm:bg-fd-card',
+                    ]
                     : [
-                        'text-fd-muted-foreground hover:text-fd-foreground',
-                        'hover:bg-fd-muted/50',
-                        'sm:border-l-transparent',
-                      ]
+                      'text-fd-muted-foreground hover:text-fd-foreground',
+                      'hover:bg-fd-muted/50',
+                      'sm:border-l-transparent',
+                    ]
                 )}
               >
                 <span className="hidden sm:block">{group.group}</span>
