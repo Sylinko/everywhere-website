@@ -3,7 +3,7 @@
 import { useEffect, useState } from 'react';
 import { cn } from '@/lib/cn';
 import type { ConsentTranslation } from './translations';
-import { Cookie } from 'lucide-react';
+import { IconCookie } from '@tabler/icons-react';
 
 interface ConsentToastProps {
   visible: boolean;
@@ -46,17 +46,15 @@ export function ConsentToast({
   const choiceClass = cn(
     'min-h-11 rounded-lg px-2 text-sm font-medium transition-colors',
     'bg-fd-secondary text-fd-foreground hover:bg-fd-accent',
-    'focus-visible:ring-brand/50 focus-visible:ring-2 focus-visible:outline-none',
+    'focus-visible:ring-brand/50 focus-visible:ring-2 focus-visible:outline-none'
   );
 
   return (
     <div
       className={cn(
-        'fixed bottom-6 right-6 z-9999 w-101 max-w-[calc(100vw-3rem)]',
+        'fixed right-6 bottom-6 z-9999 w-101 max-w-[calc(100vw-3rem)]',
         'transition-all duration-350 ease-out',
-        animating
-          ? 'translate-y-0 opacity-100'
-          : 'translate-y-full opacity-0',
+        animating ? 'translate-y-0 opacity-100' : 'translate-y-full opacity-0'
       )}
       role="dialog"
       aria-label={t.title}
@@ -65,12 +63,15 @@ export function ConsentToast({
         className={cn(
           'rounded-xl border p-5 shadow-2xl backdrop-blur-xl',
           'bg-fd-card/95 border-fd-border',
-          'dark:bg-fd-card/90 dark:border-fd-border/80',
+          'dark:bg-fd-card/90 dark:border-fd-border/80'
         )}
       >
         {/* Header */}
         <div className="mb-3 flex items-center gap-2">
-          <Cookie className="text-brand h-5 w-5 shrink-0" />
+          <IconCookie
+            aria-hidden="true"
+            className="text-brand h-5 w-5 shrink-0"
+          />
           <h3 className="text-fd-foreground text-sm font-semibold">
             {t.title}
           </h3>
@@ -99,8 +100,8 @@ export function ConsentToast({
             onClick={onSettings}
             className={cn(
               'col-span-2 min-h-11 rounded-lg px-2 text-sm font-medium transition-colors min-[420px]:col-span-1',
-              'text-fd-foreground underline underline-offset-4 hover:bg-fd-muted',
-              'focus-visible:ring-fd-border/50 focus-visible:ring-2 focus-visible:outline-none',
+              'text-fd-foreground hover:bg-fd-muted underline underline-offset-4',
+              'focus-visible:ring-fd-border/50 focus-visible:ring-2 focus-visible:outline-none'
             )}
           >
             {t.preferences}

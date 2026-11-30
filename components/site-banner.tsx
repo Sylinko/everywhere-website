@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import { X } from 'lucide-react';
+import { IconX } from '@tabler/icons-react';
 import { cn } from '@/lib/cn';
 
 const STORAGE_KEY = 'site-banner-dismissed';
@@ -63,7 +63,7 @@ export function SiteBanner({
         ref={bannerRef}
         id={id}
         className={cn(
-          'sticky top-0 z-40 flex flex-row items-center justify-center px-10 py-2 text-center font-medium leading-snug',
+          'sticky top-0 z-40 flex flex-row items-center justify-center px-10 py-2 text-center leading-snug font-medium',
           className
         )}
         style={{ minHeight: height }}
@@ -82,7 +82,7 @@ export function SiteBanner({
           }}
           className="absolute inset-e-2 top-1/2 z-10 -translate-y-1/2 text-white/70 transition-colors hover:text-white"
         >
-          <X size={16} />
+          <IconX aria-hidden="true" size={16} />
         </button>
       </div>
     </>

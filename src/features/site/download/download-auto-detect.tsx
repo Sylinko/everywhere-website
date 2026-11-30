@@ -1,4 +1,4 @@
-import { Download } from 'lucide-react';
+import { IconDownload } from '@tabler/icons-react';
 import { buttonVariants } from '@/components/common/variants';
 import { cn } from '@/lib/cn';
 import Link from '@/components/site-link';
@@ -112,7 +112,7 @@ export function DownloadAutoDetect({
         >
           {platform.icon}
           {dictionary.downloadFor.replace('{os}', platform.name)}
-          <Download className="size-5" />
+          <IconDownload aria-hidden="true" className="size-5" />
         </Link>
 
         <span className="text-muted-foreground text-sm">

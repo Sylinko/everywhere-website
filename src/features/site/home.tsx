@@ -1,4 +1,4 @@
-import { BookOpen, BookText } from 'lucide-react';
+import { IconBook, IconBook2 } from '@tabler/icons-react';
 import {
   Hero,
   KeyConceptsSection,
@@ -362,14 +362,14 @@ export function Home({ lang }: { lang: string }) {
               data-track-param-cta-id="hero_get_started"
               className="bg-fd-secondary text-fd-secondary-foreground hover:bg-fd-accent inline-flex items-center justify-center gap-2 rounded-full border px-5 py-3 font-medium tracking-tight transition-colors max-sm:text-sm"
             >
-              <BookOpen className="size-4" />
+              <IconBook aria-hidden="true" className="size-4" />
               {content.getStarted}
             </DynamicLink>
             <DynamicLink
               href="/[lang]/docs"
               className="bg-fd-secondary text-fd-secondary-foreground hover:bg-fd-accent inline-flex items-center justify-center gap-2 rounded-full border px-5 py-3 font-medium tracking-tight transition-colors max-sm:text-sm"
             >
-              <BookText className="size-4" />
+              <IconBook2 aria-hidden="true" className="size-4" />
               {content.docs}
             </DynamicLink>
           </div>

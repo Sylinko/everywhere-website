@@ -1,5 +1,5 @@
 import Link from '@/components/site-link';
-import { Clock } from 'lucide-react';
+import { IconClock } from '@tabler/icons-react';
 import { buttonVariants } from '@/components/common/variants';
 import { cn } from '@/lib/cn';
 import { DownloadAutoDetect } from './download-auto-detect';
@@ -190,7 +190,7 @@ export function Download({ lang }: { lang: string }) {
         <div className="border-border/50 mt-48 flex flex-col items-center justify-center border-t py-12">
           <div className="flex flex-col items-center gap-4 text-center">
             <div className="text-muted-foreground flex items-center gap-2">
-              <Clock className="size-4" />
+              <IconClock aria-hidden="true" className="size-4" />
               <span className="text-sm font-medium">
                 {content.history.title}
               </span>
@@ -218,4 +218,3 @@ export function Download({ lang }: { lang: string }) {
     </main>
   );
 }
-

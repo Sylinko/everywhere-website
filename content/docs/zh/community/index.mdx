@@ -6,7 +6,7 @@ icon: BuildingComplex
 
 import { CoreTeamCard } from '@/components/community-cards';
 import { GitHubIcon, BilibiliIcon } from '@/components/common/icons';
-import { Heart, PersonStanding } from 'lucide-react';
+import { IconHeart, IconMan } from '@tabler/icons-react';
 
 export const coreMembers = [
   {
@@ -60,10 +60,10 @@ export const coreMembers = [
 ## 价值观
 
 <Cards>
-  <Card title="社区驱动" icon={<Heart/>}>
+  <Card title="社区驱动" icon={<IconHeart aria-hidden="true"/>}>
     Sylinko 的生命力来自开源社区。我们坚持透明协作与持续进化，与用户共同定义并打磨更具生命力的软件产品。
   </Card>
-  <Card title="以人为本" icon={<PersonStanding/>}>
+  <Card title="以人为本" icon={<IconMan aria-hidden="true"/>}>
     AI 应是人的延伸，而非替代者。我们通过自动化释放繁琐重复，让技术回归服务本质，赋能人类创造力。
   </Card>
 </Cards>

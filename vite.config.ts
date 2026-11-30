@@ -28,7 +28,11 @@ const config = defineConfig({
     },
   },
   resolve: {
-    alias: { '@': root, 'fumadocs-mdx:collections': root + '/.source' },
+    alias: {
+      '@': root,
+      'fumadocs-mdx:collections': root + '/.source',
+      'lucide-react': root + '/components/fumadocs-icons.tsx',
+    },
   },
   plugins: [
     cloudflare({

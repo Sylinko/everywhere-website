@@ -1,6 +1,6 @@
 import { useState, type ReactNode } from 'react';
 import Link from '@/components/site-link';
-import { AlertTriangle } from 'lucide-react';
+import { IconAlertTriangle } from '@tabler/icons-react';
 import { cardVariants } from '@/components/common/variants';
 import { cn } from '@/lib/cn';
 import { DownloadLinks } from '@/lib/constants';
@@ -128,7 +128,10 @@ export function ChannelToggle({ platforms, lang, labels }: ChannelToggleProps) {
         <div className="mt-4 mb-4 flex min-h-12 items-center justify-center px-4 sm:min-h-6">
           {isCanary && (
             <div className="flex items-center gap-1.5 text-sm text-orange-500">
-              <AlertTriangle className="size-4 shrink-0" />
+              <IconAlertTriangle
+                aria-hidden="true"
+                className="size-4 shrink-0"
+              />
               <span>
                 {lang === 'zh'
                   ? 'Canary 通道包含实验性功能，可能不稳定，请谨慎使用。'

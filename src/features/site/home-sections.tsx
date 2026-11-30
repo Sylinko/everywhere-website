@@ -10,15 +10,15 @@ import {
 import Link from '@/components/site-link';
 import { cn } from '@/lib/cn';
 import {
-  Monitor,
-  Layers,
-  Laptop,
-  Box,
-  ArrowRight,
-  Eye,
-  Zap,
-  ShieldCheck,
-} from 'lucide-react';
+  IconDeviceDesktop,
+  IconStack2,
+  IconDeviceLaptop,
+  IconBox,
+  IconArrowRight,
+  IconEye,
+  IconBolt,
+  IconShieldCheck,
+} from '@tabler/icons-react';
 import DynamicLink from 'fumadocs-core/dynamic-link';
 
 const FluidMaskedGradient = lazy(() =>
@@ -224,9 +224,9 @@ export function KeyConceptsSection({
   concepts: { icon: 'eye' | 'zap' | 'shield'; title: string; desc: string }[];
 }) {
   const iconMap = {
-    eye: Eye,
-    zap: Zap,
-    shield: ShieldCheck,
+    eye: IconEye,
+    zap: IconBolt,
+    shield: IconShieldCheck,
   };
 
   return (
@@ -294,7 +294,7 @@ export function KeyConceptsSection({
               )}
             >
               <div className="mb-6 flex size-10 items-center justify-center rounded-lg bg-zinc-100 text-zinc-600 dark:bg-white/6 dark:text-zinc-300">
-                <Icon className="size-5" />
+                <Icon aria-hidden="true" className="size-5" />
               </div>
               <h3 className="mb-2 text-lg font-semibold text-zinc-900 dark:text-white">
                 {concept.title}
@@ -315,13 +315,13 @@ export function FeatureSection({
 }: {
   items: { title: string; desc: string }[];
 }) {
-  const icons = [Monitor, Layers, Laptop, Box];
+  const icons = [IconDeviceDesktop, IconStack2, IconDeviceLaptop, IconBox];
 
   return (
     <section className="mx-auto mt-24 max-w-350 px-4">
       <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
         {items.map((item, idx) => {
-          const Icon = icons[idx] || Box;
+          const Icon = icons[idx] || IconBox;
           return (
             <div
               key={idx}
@@ -337,7 +337,7 @@ export function FeatureSection({
                     'bg-muted text-muted-foreground'
                   )}
                 >
-                  <Icon className="size-6" />
+                  <Icon aria-hidden="true" className="size-6" />
                 </div>
                 <h3 className="mb-2 text-xl font-semibold">{item.title}</h3>
                 <p className="text-muted-foreground">{item.desc}</p>
@@ -386,7 +386,7 @@ export function ModelProviderSection({
           >
             <div className="inline-flex items-center gap-2">
               <span>{learnMoreDesc}</span>
-              <ArrowRight className="size-4" />
+              <IconArrowRight aria-hidden="true" className="size-4" />
             </div>
           </DynamicLink>
         </div>
@@ -649,7 +649,7 @@ export function CTASection({
           )}
         >
           {actionText}
-          <ArrowRight className="size-5" />
+          <IconArrowRight aria-hidden="true" className="size-5" />
         </DynamicLink>
       </div>
     </section>

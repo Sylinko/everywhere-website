@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import { Check, Copy } from 'lucide-react';
+import { IconCheck, IconCopy } from '@tabler/icons-react';
 import { cn } from '@/lib/cn';
 
 export function Command({
@@ -66,9 +66,12 @@ export function Command({
           className="hover:bg-fd-accent focus-visible:ring-fd-ring flex size-7 shrink-0 items-center justify-center rounded-md focus-visible:ring-2 focus-visible:outline-none"
         >
           {status === 'copied' ? (
-            <Check className="size-3.5 text-green-600 dark:text-green-400" />
+            <IconCheck
+              aria-hidden="true"
+              className="size-3.5 text-green-600 dark:text-green-400"
+            />
           ) : (
-            <Copy className="size-3.5" />
+            <IconCopy aria-hidden="true" className="size-3.5" />
           )}
         </button>
       </div>

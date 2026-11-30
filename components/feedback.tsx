@@ -1,7 +1,7 @@
 'use client';
 import { cn } from '@/lib/cn';
 import { buttonVariants } from '@/components/common/variants';
-import { ThumbsDown, ThumbsUp } from 'lucide-react';
+import { IconThumbDown, IconThumbUp } from '@tabler/icons-react';
 import { type SyntheticEvent, useEffect, useState, useTransition } from 'react';
 import {
   Collapsible,
@@ -145,7 +145,7 @@ export function Feedback({ lang, onRateAction }: FeedbackProps) {
             setOpinion('good');
           }}
         >
-          <ThumbsUp />
+          <IconThumbUp aria-hidden="true" />
           {t.good}
         </button>
         <button
@@ -159,7 +159,7 @@ export function Feedback({ lang, onRateAction }: FeedbackProps) {
             setOpinion('bad');
           }}
         >
-          <ThumbsDown />
+          <IconThumbDown aria-hidden="true" />
           {t.bad}
         </button>
       </div>

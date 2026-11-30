@@ -1,6 +1,6 @@
 import { docs, policies } from 'fumadocs-mdx:collections/server';
 import { type InferPageType, llms, loader } from 'fumadocs-core/source';
-import { lucideIconsPlugin } from 'fumadocs-core/source/lucide-icons';
+import { resolveDocsIcon } from '@/lib/docs-icons';
 import { i18n } from '@/lib/i18n';
 import { absoluteUrl } from '@/lib/metadata';
 
@@ -9,14 +9,14 @@ export const source = loader({
   baseUrl: '/docs',
   i18n,
   source: docs.toFumadocsSource(),
-  plugins: [lucideIconsPlugin()],
+  icon: resolveDocsIcon,
 });
 
 export const policySource = loader({
   baseUrl: '/policies',
   i18n,
   source: policies.toFumadocsSource(),
-  plugins: [lucideIconsPlugin()],
+  icon: resolveDocsIcon,
 });
 
 export function pageImageFilename(lang = i18n.defaultLanguage) {

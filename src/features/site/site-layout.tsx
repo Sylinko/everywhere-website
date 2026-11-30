@@ -11,28 +11,27 @@ import { buttonVariants } from '@/components/common/variants';
 import Link from 'fumadocs-core/link';
 import Image from '@/components/site-image';
 import {
-  Rocket,
-  CircleQuestionMark,
-  Sparkles,
-  PlugIcon,
-  HelpCircle,
-  type LucideIcon,
-  Download,
-  Users,
-  Gem,
-  LogIn,
-  Rss,
-} from 'lucide-react';
+  IconRocket,
+  IconHelpCircle,
+  IconSparkles,
+  IconPlug,
+  IconDownload,
+  IconUsers,
+  IconDiamond,
+  IconLogin,
+  IconRss,
+  type TablerIcon,
+} from '@tabler/icons-react';
 import { cn } from '@/lib/cn';
 import { getLocalePath } from '@/lib/i18n';
 import { AccountUrl } from '@/lib/constants';
 
 const docsSubNavItems = [
-  { key: 'getting-started', icon: Rocket, path: '' },
-  { key: 'faq', icon: CircleQuestionMark, path: '/faq' },
-  { key: 'models', icon: Sparkles, path: '/models' },
-  { key: 'chat-tools', icon: PlugIcon, path: '/chat-tools' },
-  { key: 'support', icon: HelpCircle, path: '/community/support' },
+  { key: 'getting-started', icon: IconRocket, path: '' },
+  { key: 'faq', icon: IconHelpCircle, path: '/faq' },
+  { key: 'models', icon: IconSparkles, path: '/models' },
+  { key: 'chat-tools', icon: IconPlug, path: '/chat-tools' },
+  { key: 'support', icon: IconHelpCircle, path: '/community/support' },
 ] as const;
 
 // Internationalization text
@@ -114,13 +113,16 @@ function MenuLinkItem({
   item,
   className,
 }: {
-  item: { text: string; desc: string; url: string; Icon: LucideIcon };
+  item: { text: string; desc: string; url: string; Icon: TablerIcon };
   className?: string;
 }) {
   const { Icon, text, desc, url } = item;
   return (
     <NavbarMenuLink href={url} className={className}>
-      <Icon className="bg-fd-primary text-fd-primary-foreground mb-2 rounded-md p-1" />
+      <Icon
+        aria-hidden="true"
+        className="bg-fd-primary text-fd-primary-foreground mb-2 rounded-md p-1"
+      />
       <p className="font-medium">{text}</p>
       <p className="text-fd-muted-foreground text-sm">{desc}</p>
     </NavbarMenuLink>
@@ -158,7 +160,7 @@ export function SiteLayout({
                   'gap-1.5 rounded-xl sm:hidden'
                 )}
               >
-                <LogIn className="size-4" />
+                <IconLogin aria-hidden="true" className="size-4" />
                 {texts.login.text}
               </Link>
             </div>
@@ -173,7 +175,7 @@ export function SiteLayout({
             items: navItems.map(({ text, url, Icon }) => ({
               text,
               url,
-              icon: <Icon />,
+              icon: <Icon aria-hidden="true" />,
             })),
           },
           {
@@ -181,28 +183,28 @@ export function SiteLayout({
             on: 'menu',
             text: texts.download.text,
             url: getLocalePath(lang, 'download'),
-            icon: <Download />,
+            icon: <IconDownload aria-hidden="true" />,
           },
           {
             type: 'main',
             on: 'menu',
             text: texts.pricing.text,
             url: getLocalePath(lang, 'pricing'),
-            icon: <Gem />,
+            icon: <IconDiamond aria-hidden="true" />,
           },
           {
             type: 'main',
             on: 'menu',
             text: texts.community.text,
             url: getLocalePath(lang, 'docs/community'),
-            icon: <Users />,
+            icon: <IconUsers aria-hidden="true" />,
           },
           {
             type: 'main',
             on: 'menu',
             text: texts.blog.text,
             url: 'https://blog.sylinko.com',
-            icon: <Rss />,
+            icon: <IconRss aria-hidden="true" />,
           },
           // Desktop navigation
           {
@@ -257,28 +259,28 @@ export function SiteLayout({
             on: 'nav',
             text: texts.download.text,
             url: getLocalePath(lang, 'download'),
-            icon: <Download />,
+            icon: <IconDownload aria-hidden="true" />,
           },
           {
             type: 'main',
             on: 'nav',
             text: texts.pricing.text,
             url: getLocalePath(lang, 'pricing'),
-            icon: <Gem />,
+            icon: <IconDiamond aria-hidden="true" />,
           },
           {
             type: 'main',
             on: 'nav',
             text: texts.community.text,
             url: getLocalePath(lang, 'docs/community'),
-            icon: <Users />,
+            icon: <IconUsers aria-hidden="true" />,
           },
           {
             type: 'main',
             on: 'nav',
             text: texts.blog.text,
             url: 'https://blog.sylinko.com',
-            icon: <Rss />,
+            icon: <IconRss aria-hidden="true" />,
           },
           {
             type: 'custom',
@@ -294,7 +296,7 @@ export function SiteLayout({
                   'ml-2 hidden min-w-24 gap-1.5 rounded-xl px-4 sm:inline-flex lg:hidden'
                 )}
               >
-                <LogIn className="size-4" />
+                <IconLogin aria-hidden="true" className="size-4" />
                 {texts.login.text}
               </Link>
             ),
@@ -315,7 +317,7 @@ export function SiteLayout({
                   'ml-3 min-w-24 gap-1.5 rounded-xl px-4'
                 )}
               >
-                <LogIn className="size-4" />
+                <IconLogin aria-hidden="true" className="size-4" />
                 {texts.login.text}
               </Link>
             ),

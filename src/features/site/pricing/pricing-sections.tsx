@@ -5,14 +5,14 @@ import {
   headingVariants,
 } from '@/components/common/variants';
 import {
-  Check,
-  ChevronDown,
-  Clock,
-  Astroid,
-  Calculator,
-  Search,
-  Banknote,
-} from 'lucide-react';
+  IconCheck,
+  IconChevronDown,
+  IconClock,
+  IconSparkle,
+  IconCalculator,
+  IconSearch,
+  IconCashBanknote,
+} from '@tabler/icons-react';
 import Link from '@/components/site-link';
 import { useState } from 'react';
 import {
@@ -92,7 +92,10 @@ export function PricingCard({
               className={cn('flex flex-col gap-0.5', !text && 'invisible')}
             >
               <div className="flex items-start gap-2.5">
-                <Check className="text-brand mt-0.5 size-4 shrink-0" />
+                <IconCheck
+                  aria-hidden="true"
+                  className="text-brand mt-0.5 size-4 shrink-0"
+                />
                 <span className="text-sm">{text || '\u00A0'}</span>
               </div>
               {notes.map((note, noteIdx) => (
@@ -187,7 +190,7 @@ export function PrimaryPlansSection({
         </h2>
         {planData.saleBadge && (
           <div className="border-brand/20 bg-brand/5 text-brand animate-in fade-in zoom-in inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-sm font-medium duration-500">
-            <Astroid className="size-3.5" />
+            <IconSparkle aria-hidden="true" className="size-3.5" />
             <span>{text}</span>
           </div>
         )}
@@ -197,7 +200,7 @@ export function PrimaryPlansSection({
       {promoBanner && (
         <div className="mb-8 flex items-center justify-center">
           <div className="inline-flex items-center gap-2 rounded-full border border-emerald-500/25 bg-emerald-500/10 px-5 py-2 text-sm font-medium text-emerald-700 dark:text-emerald-400">
-            <Astroid className="size-4" />
+            <IconSparkle aria-hidden="true" className="size-4" />
             <span>{promoBanner}</span>
           </div>
         </div>
@@ -218,7 +221,10 @@ export function PrimaryPlansSection({
 
       {/* Request estimate basis note */}
       <div className="mt-6 flex gap-2.5">
-        <Calculator className="text-fd-muted-foreground mt-0.5 size-4 shrink-0" />
+        <IconCalculator
+          aria-hidden="true"
+          className="text-fd-muted-foreground mt-0.5 size-4 shrink-0"
+        />
         <p className="text-fd-muted-foreground text-sm">
           {requestEstimateNote}
         </p>
@@ -226,13 +232,19 @@ export function PrimaryPlansSection({
 
       {/* Web search extra cost note */}
       <div className="mt-3 flex gap-2.5">
-        <Search className="mt-0.5 size-4 shrink-0 text-amber-500" />
+        <IconSearch
+          aria-hidden="true"
+          className="mt-0.5 size-4 shrink-0 text-amber-500"
+        />
         <p className="text-fd-muted-foreground text-sm">{webSearchExtraNote}</p>
       </div>
 
       {/* Tax note */}
       <div className="mt-3 flex gap-2.5">
-        <Banknote className="mt-0.5 size-4 shrink-0 text-blue-500" />
+        <IconCashBanknote
+          aria-hidden="true"
+          className="mt-0.5 size-4 shrink-0 text-blue-500"
+        />
         <p className="text-fd-muted-foreground text-sm">{taxNote}</p>
       </div>
     </section>
@@ -353,7 +365,7 @@ export function UsageLimitSection({
       {/* Notes outside the card */}
       <div className="mt-5 space-y-3">
         <div className="flex items-start gap-2.5">
-          <Clock
+          <IconClock
             className="text-fd-muted-foreground mt-0.5 size-4 shrink-0"
             aria-hidden="true"
           />
@@ -362,7 +374,7 @@ export function UsageLimitSection({
           </p>
         </div>
         <div className="flex items-start gap-2.5">
-          <Astroid
+          <IconSparkle
             className="text-brand mt-0.5 size-4 shrink-0"
             aria-hidden="true"
           />
@@ -393,7 +405,8 @@ function AccordionItem({
         className="flex w-full items-center justify-between gap-4 py-5 text-left"
       >
         <span className="font-medium">{question}</span>
-        <ChevronDown
+        <IconChevronDown
+          aria-hidden="true"
           className={cn(
             'size-5 shrink-0 transition-transform duration-200',
             isOpen && 'rotate-180'
@@ -455,14 +468,14 @@ export function FAQSection({
                   'sm:rounded-l-none sm:border-l-[3px]',
                   activeGroup === idx
                     ? [
-                      'bg-fd-card text-fd-foreground shadow-sm',
-                      'sm:border-l-brand sm:bg-fd-card',
-                    ]
+                        'bg-fd-card text-fd-foreground shadow-sm',
+                        'sm:border-l-brand sm:bg-fd-card',
+                      ]
                     : [
-                      'text-fd-muted-foreground hover:text-fd-foreground',
-                      'hover:bg-fd-muted/50',
-                      'sm:border-l-transparent',
-                    ]
+                        'text-fd-muted-foreground hover:text-fd-foreground',
+                        'hover:bg-fd-muted/50',
+                        'sm:border-l-transparent',
+                      ]
                 )}
               >
                 <span className="hidden sm:block">{group.group}</span>

@@ -1,5 +1,5 @@
 import Link from '@/components/site-link';
-import { CircleHelp } from 'lucide-react';
+import { IconHelpCircle } from '@tabler/icons-react';
 import { LinuxIcon } from '@/components/common/icons';
 import { cardVariants } from '@/components/common/variants';
 import { Command } from '@/components/command';
@@ -57,7 +57,7 @@ export function LinuxCard({
             href={`/${lang}/docs/linux`}
             className="text-fd-muted-foreground hover:text-fd-foreground focus-visible:ring-fd-ring inline-flex items-center gap-1.5 rounded-sm text-sm underline-offset-4 hover:underline focus-visible:ring-2 focus-visible:outline-none"
           >
-            <CircleHelp className="size-3.5 shrink-0" aria-hidden="true" />
+            <IconHelpCircle className="size-3.5 shrink-0" aria-hidden="true" />
             {zh ? '兼容性要求' : 'Compatibility'}
           </Link>
         </div>

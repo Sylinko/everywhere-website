@@ -1,4 +1,4 @@
-import { Download } from 'lucide-react';
+import { IconDownload } from '@tabler/icons-react';
 import Link from '@/components/site-link';
 import { useDetectOS, platforms } from '@/lib/os-detect';
 
@@ -32,7 +32,7 @@ export function HeroDownloadButton({
       {mounted && platform ? (
         platform.smallIcon
       ) : (
-        <Download className="size-4" />
+        <IconDownload aria-hidden="true" className="size-4" />
       )}
       {label}
     </Link>

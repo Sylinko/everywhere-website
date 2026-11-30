@@ -1,16 +1,16 @@
 import { Fragment, useState } from 'react';
 import {
-  AudioLines,
-  Check,
-  ChevronDown,
-  FileText,
-  Image,
-  Info,
-  Minus,
-  RefreshCw,
-  Type,
-  Video,
-} from 'lucide-react';
+  IconWaveSine,
+  IconCheck,
+  IconChevronDown,
+  IconFileText,
+  IconPhoto,
+  IconInfoCircle,
+  IconMinus,
+  IconRefresh,
+  IconTypography,
+  IconVideo,
+} from '@tabler/icons-react';
 import { cn } from '@/lib/cn';
 import { headingVariants } from '@/components/common/variants';
 import {
@@ -57,12 +57,15 @@ const providerIcons: Record<string, React.ReactNode> = {
 };
 
 const modalityIcons = {
-  text: { icon: Type, en: 'Text', zh: '文本' },
-  image: { icon: Image, en: 'Image', zh: '图像' },
-  video: { icon: Video, en: 'Video', zh: '视频' },
-  audio: { icon: AudioLines, en: 'Audio', zh: '音频' },
-  pdf: { icon: FileText, en: 'PDF', zh: 'PDF' },
-} satisfies Record<Modality, { icon: typeof Type; en: string; zh: string }>;
+  text: { icon: IconTypography, en: 'Text', zh: '文本' },
+  image: { icon: IconPhoto, en: 'Image', zh: '图像' },
+  video: { icon: IconVideo, en: 'Video', zh: '视频' },
+  audio: { icon: IconWaveSine, en: 'Audio', zh: '音频' },
+  pdf: { icon: IconFileText, en: 'PDF', zh: 'PDF' },
+} satisfies Record<
+  Modality,
+  { icon: typeof IconTypography; en: string; zh: string }
+>;
 
 // Gateway prices × 10,000 = user-facing credits per million tokens.
 function formatCredits(value: number): string {
@@ -181,7 +184,7 @@ function ModelRow({
                       : zh
                         ? '阶梯定价'
                         : 'Tiered pricing'}
-                    <ChevronDown
+                    <IconChevronDown
                       className={cn(
                         'size-3 transition-transform',
                         expanded && 'rotate-180'
@@ -215,13 +218,13 @@ function ModelRow({
               >
                 <span className="md:hidden">{plan.name}</span>
                 {available ? (
-                  <Check
+                  <IconCheck
                     className="size-4"
-                    strokeWidth={2.5}
+                    stroke={2.5}
                     aria-hidden="true"
                   />
                 ) : (
-                  <Minus className="size-4 opacity-50" aria-hidden="true" />
+                  <IconMinus className="size-4 opacity-50" aria-hidden="true" />
                 )}
                 <span className="sr-only">
                   {available
@@ -390,7 +393,7 @@ export function ModelSupportTable({
       <div className="text-fd-muted-foreground mt-5 space-y-3 text-sm">
         {models.length > 0 && (
           <div className="flex items-start gap-2.5">
-            <Info
+            <IconInfoCircle
               className="mt-0.5 size-4 shrink-0 text-blue-500"
               aria-hidden="true"
             />
@@ -406,7 +409,7 @@ export function ModelSupportTable({
           </div>
         )}
         <div className="flex items-start gap-2.5">
-          <Info
+          <IconInfoCircle
             className="mt-0.5 size-4 shrink-0 text-emerald-500"
             aria-hidden="true"
           />
@@ -417,7 +420,7 @@ export function ModelSupportTable({
           </p>
         </div>
         <div className="flex items-start gap-2.5">
-          <RefreshCw
+          <IconRefresh
             className="mt-0.5 size-4 shrink-0 text-amber-500"
             aria-hidden="true"
           />

@@ -3,14 +3,17 @@
 import { useEffect, useState, useCallback } from 'react';
 import { cn } from '@/lib/cn';
 import type { ConsentTranslation } from './translations';
-import { Cookie, X } from 'lucide-react';
+import { IconCookie, IconX } from '@tabler/icons-react';
 
 interface ConsentSettingsDialogProps {
   open: boolean;
   translation: ConsentTranslation['dialog'];
   purposes: Record<string, boolean>;
   gpcActive: boolean;
-  purposeMeta: Record<string, { id: string; name: string; description: string; order: number }>;
+  purposeMeta: Record<
+    string,
+    { id: string; name: string; description: string; order: number }
+  >;
   onAcceptAll: () => void;
   onRejectAll: () => void;
   onSave: (preferences: Record<string, boolean>) => void;
@@ -80,7 +83,7 @@ export function ConsentSettingsDialog({
 
   // Sort purposes by order
   const sortedPurposes = Object.values(purposeMeta).sort(
-    (a, b) => a.order - b.order,
+    (a, b) => a.order - b.order
   );
 
   return (
@@ -88,7 +91,7 @@ export function ConsentSettingsDialog({
       className={cn(
         'fixed inset-0 z-10000 flex items-center justify-center',
         'transition-opacity duration-200',
-        animating ? 'opacity-100' : 'opacity-0',
+        animating ? 'opacity-100' : 'opacity-0'
       )}
       role="dialog"
       aria-modal="true"
@@ -98,7 +101,7 @@ export function ConsentSettingsDialog({
       <div
         className={cn(
           'absolute inset-0 bg-black/50 backdrop-blur-sm',
-          'dark:bg-black/70',
+          'dark:bg-black/70'
         )}
         onClick={onClose}
       />
@@ -112,14 +115,14 @@ export function ConsentSettingsDialog({
           'dark:bg-fd-card dark:border-fd-border/80',
           'transition-all duration-200',
           animating
-            ? 'scale-100 translate-y-0 opacity-100'
-            : 'scale-95 translate-y-4 opacity-0',
+            ? 'translate-y-0 scale-100 opacity-100'
+            : 'translate-y-4 scale-95 opacity-0'
         )}
       >
         {/* Header */}
         <div className="border-fd-border flex items-center justify-between border-b px-6 py-4">
           <div className="flex items-center gap-2">
-            <Cookie className="text-brand h-5 w-5" />
+            <IconCookie aria-hidden="true" className="text-brand h-5 w-5" />
             <h2 className="text-fd-foreground text-base font-semibold">
               {t.title}
             </h2>
@@ -129,11 +132,11 @@ export function ConsentSettingsDialog({
             className={cn(
               'rounded-lg p-1.5 transition-colors',
               'text-fd-muted-foreground hover:text-fd-foreground hover:bg-fd-muted',
-              'focus-visible:ring-fd-border/50 focus-visible:ring-2 focus-visible:outline-none',
+              'focus-visible:ring-fd-border/50 focus-visible:ring-2 focus-visible:outline-none'
             )}
             aria-label={t.close}
           >
-            <X className="h-4 w-4" />
+            <IconX aria-hidden="true" className="h-4 w-4" />
           </button>
         </div>
 
@@ -153,7 +156,7 @@ export function ConsentSettingsDialog({
             <div
               className={cn(
                 'flex items-center justify-between rounded-lg border p-4',
-                'border-fd-border bg-fd-muted/30',
+                'border-fd-border bg-fd-muted/30'
               )}
             >
               <div className="flex-1 pr-4">
@@ -172,11 +175,11 @@ export function ConsentSettingsDialog({
           {sortedPurposes.map((purpose) => {
             const label =
               purpose.id === 'analytics'
-                ? t.purposes.analytics?.name ?? purpose.name
+                ? (t.purposes.analytics?.name ?? purpose.name)
                 : purpose.name;
             const desc =
               purpose.id === 'analytics'
-                ? t.purposes.analytics?.description ?? purpose.description
+                ? (t.purposes.analytics?.description ?? purpose.description)
                 : purpose.description;
 
             return (
@@ -185,7 +188,7 @@ export function ConsentSettingsDialog({
                   className={cn(
                     'flex items-center justify-between rounded-lg border p-4',
                     'border-fd-border',
-                    'hover:border-fd-border/80 transition-colors',
+                    'hover:border-fd-border/80 transition-colors'
                   )}
                 >
                   <div className="flex-1 pr-4">
@@ -214,7 +217,7 @@ export function ConsentSettingsDialog({
               'rounded-lg border px-4 py-2 text-sm font-medium transition-colors',
               'border-fd-border text-fd-foreground',
               'hover:bg-fd-muted',
-              'focus-visible:ring-fd-border/50 focus-visible:ring-2 focus-visible:outline-none',
+              'focus-visible:ring-fd-border/50 focus-visible:ring-2 focus-visible:outline-none'
             )}
           >
             {t.rejectAll}
@@ -225,7 +228,7 @@ export function ConsentSettingsDialog({
               'rounded-lg border px-4 py-2 text-sm font-medium transition-colors',
               'border-brand/30 text-brand',
               'hover:bg-brand/10',
-              'focus-visible:ring-brand/50 focus-visible:ring-2 focus-visible:outline-none',
+              'focus-visible:ring-brand/50 focus-visible:ring-2 focus-visible:outline-none'
             )}
           >
             {t.acceptAll}
@@ -235,7 +238,7 @@ export function ConsentSettingsDialog({
             className={cn(
               'rounded-lg px-4 py-2 text-sm font-medium transition-colors',
               'bg-brand text-brand-foreground hover:bg-brand-secondary',
-              'focus-visible:ring-brand/50 focus-visible:ring-2 focus-visible:outline-none',
+              'focus-visible:ring-brand/50 focus-visible:ring-2 focus-visible:outline-none'
             )}
           >
             {t.savePreferences}
@@ -269,16 +272,14 @@ function Toggle({
         'relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full transition-colors duration-200',
         'focus-visible:ring-brand/50 focus-visible:ring-2 focus-visible:outline-none',
         disabled && 'cursor-not-allowed opacity-60',
-        checked
-          ? 'bg-brand'
-          : 'bg-fd-muted-foreground/30',
+        checked ? 'bg-brand' : 'bg-fd-muted-foreground/30'
       )}
     >
       <span
         className={cn(
           'pointer-events-none inline-block h-5 w-5 rounded-full bg-white shadow-sm transition-transform duration-200',
           'translate-y-0.5',
-          checked ? 'translate-x-5.5' : 'translate-x-0.5',
+          checked ? 'translate-x-5.5' : 'translate-x-0.5'
         )}
       />
     </button>
