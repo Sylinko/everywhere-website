@@ -1,3 +1,4 @@
+import { spawnSync } from 'node:child_process';
 import { pageSchema, metaSchema } from 'fumadocs-core/source/schema';
 import { defineConfig, defineDocs } from 'fumadocs-mdx/config';
 import lastModified from 'fumadocs-mdx/plugins/last-modified';
@@ -31,8 +32,19 @@ export const policies = defineDocs({
   },
 });
 
+// At a shallow boundary Git lists older files as if they all changed together.
+const history = spawnSync('git', ['rev-parse', '--is-shallow-repository'], {
+  encoding: 'utf8',
+});
 export default defineConfig({
-  plugins: [lastModified()],
+  plugins: [
+    lastModified({
+      versionControl:
+        history.status === 0 && history.stdout.trim() === 'false'
+          ? 'git'
+          : async () => undefined,
+    }),
+  ],
   mdxOptions: {
     remarkImageOptions: { useImport: false, external: false },
     remarkPlugins: [remarkLLMUrls],

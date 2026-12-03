@@ -20,50 +20,33 @@ function stringifyJsonLd(data: unknown): string {
   return JSON.stringify(data).replace(/</g, '\\u003c');
 }
 
-export function organizationSchema({
-  description,
-  lang = 'en',
-}: {
-  description: string;
-  lang?: string;
-}) {
-  const safeLang = i18n.languages.includes(lang) ? lang : i18n.defaultLanguage;
-  return {
-    '@context': 'https://schema.org',
-    '@type': 'Organization',
-    name: siteName,
-    url: siteUrl,
-    logo: `${siteUrl}/Everywhere.webp`,
-    description,
-    sameAs: [RepoUrl, ProductHuntUrl],
-    foundingDate: '2026',
-    contactPoint: {
-      '@type': 'ContactPoint',
-      contactType: 'Customer Support',
-      url: `${siteUrl}/${safeLang}/docs/community/support`,
-    },
-  } as const;
-}
+const publisher = {
+  '@type': 'Organization',
+  '@id': `${OfficialUrl}/#organization`,
+  name: 'Sylinko Inc.',
+  url: OfficialUrl,
+  logo: `${OfficialUrl}/logo.webp`,
+} as const;
 
-export function websiteSchema({
-  title,
-  description,
-}: {
-  title: string;
-  description: string;
-}) {
+export const organizationSchema = {
+  '@context': 'https://schema.org',
+  ...publisher,
+} as const;
+
+const website = {
+  '@type': 'WebSite',
+  '@id': `${siteUrl}/#website`,
+  name: siteName,
+  url: siteUrl,
+} as const;
+
+export function websiteSchema(lang: string) {
   return {
     '@context': 'https://schema.org',
-    '@type': 'WebSite',
-    name: title,
-    url: siteUrl,
-    description,
+    ...website,
+    description: EverywhereDescriptions[lang] ?? EverywhereDescriptions.en,
     inLanguage: i18n.languages.map(getHreflang),
-    publisher: {
-      '@type': 'Organization',
-      name: siteName,
-      url: siteUrl,
-    },
+    publisher,
   } as const;
 }
 
@@ -72,6 +55,8 @@ export function softwareApplicationSchema(lang: string) {
     '@context': 'https://schema.org',
     '@type': 'SoftwareApplication',
     name: siteName,
+    image: `${siteUrl}/Everywhere.webp`,
+    sameAs: [RepoUrl, ProductHuntUrl],
     operatingSystem: ['Windows', 'macOS', 'Linux'],
     applicationCategory: 'UtilitiesApplication',
     description: EverywhereDescriptions[lang] ?? EverywhereDescriptions['en'],
@@ -83,11 +68,7 @@ export function softwareApplicationSchema(lang: string) {
       price: 0,
       priceCurrency: 'USD',
     },
-    author: {
-      '@type': 'Organization',
-      name: 'Sylinko',
-      url: OfficialUrl,
-    },
+    author: publisher,
   } as const;
 }
 
@@ -117,17 +98,8 @@ export function webPageSchema({ url, lang }: { url: string; lang: string }) {
     description: EverywhereDescriptions[lang] ?? EverywhereDescriptions['en'],
     url,
     inLanguage: getHreflang(lang),
-    isPartOf: {
-      '@type': 'WebSite',
-      name: siteName,
-      url: siteUrl,
-    },
-    publisher: {
-      '@type': 'Organization',
-      name: siteName,
-      url: siteUrl,
-      logo: `${siteUrl}/Everywhere.webp`,
-    },
+    isPartOf: website,
+    publisher,
   } as const;
 }
 
@@ -158,20 +130,8 @@ export function articleSchema({
     dateModified: dateModified ?? datePublished ?? undefined,
     image: imageUrl ?? undefined,
     inLanguage: getHreflang(lang),
-    author: {
-      '@type': 'Organization',
-      name: 'Sylinko',
-      url: OfficialUrl,
-    },
-    publisher: {
-      '@type': 'Organization',
-      name: siteName,
-      url: siteUrl,
-      logo: {
-        '@type': 'ImageObject',
-        url: `${siteUrl}/Everywhere.webp`,
-      },
-    },
+    author: publisher,
+    publisher,
   } as const;
 }
 

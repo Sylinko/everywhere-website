@@ -8,6 +8,7 @@ import {
   setResponseHeaders,
 } from '@tanstack/react-start/server';
 import { getLocalePath, getPreferredLanguage, i18n } from '@/lib/i18n';
+import { movedDoc } from '@/lib/moved-docs';
 
 const headers = new Headers({
   'X-Content-Type-Options': 'nosniff',
@@ -34,18 +35,16 @@ const pageLanguage = createMiddleware().server(
     const [, first = ''] = cleanPath.split('/');
     const firstLower = first.toLowerCase();
 
-    // Normalize regional aliases (case-insensitive) and trailing slashes in one 301 hop.
     const alias = regionalAliases[firstLower];
-    if (alias) {
-      const target = new URL(request.url);
-      target.pathname = getLocalePath(alias, cleanPath.slice(first.length + 1));
-      return Response.redirect(target.href, 301);
-    }
-
-    if (i18n.languages.includes(first)) {
-      if (hasTrailingSlash) {
-        const target = new URL(request.url);
-        target.pathname = cleanPath;
+    if (alias || i18n.languages.includes(first)) {
+      const path = cleanPath.slice(first.length + 1);
+      const moved = movedDoc(path);
+      if (alias || hasTrailingSlash || moved) {
+        const target = new URL(
+          getLocalePath(alias ?? first, moved ?? path),
+          request.url
+        );
+        target.search = new URL(request.url).search;
         return Response.redirect(target.href, 301);
       }
       setResponseHeader('Content-Language', first === 'zh' ? 'zh-CN' : 'en');
@@ -61,11 +60,14 @@ const pageLanguage = createMiddleware().server(
     )
       return next();
 
-    const target = new URL(request.url);
-    target.pathname = getLocalePath(
-      getPreferredLanguage(request.headers.get('Accept-Language')),
-      cleanPath
+    const target = new URL(
+      getLocalePath(
+        getPreferredLanguage(request.headers.get('Accept-Language')),
+        movedDoc(cleanPath) ?? cleanPath
+      ),
+      request.url
     );
+    target.search = new URL(request.url).search;
     return new Response(null, {
       status: 307,
       headers: {

@@ -17,6 +17,17 @@ function getDocSeoTitle(
 
   const isZh = lang === 'zh';
   const slugPath = slugs.join('/');
+  if (slugPath === '') {
+    return isZh ? 'Everywhere 使用文档' : 'Everywhere Documentation';
+  }
+  if (slugPath === 'installation') {
+    return isZh
+      ? '在 Windows 或 macOS 上安装 Everywhere'
+      : 'Install Everywhere on Windows or macOS';
+  }
+  if (slugPath === 'linux') {
+    return isZh ? '在 Linux 上安装 Everywhere' : 'Install Everywhere on Linux';
+  }
   if (slugPath === 'chat-tools/mcp') {
     return isZh ? 'MCP 工具集成配置' : 'MCP Tool Integration';
   }

@@ -8,11 +8,7 @@ import {
 import { NotFoundContent } from '@/components/not-found';
 import { usePathname } from '@/lib/navigation';
 import { JsonLdScript, organizationSchema, websiteSchema } from '@/lib/json-ld';
-import {
-  EverywhereDescriptions,
-  EverywhereTitles,
-  OfficialUrl,
-} from '@/lib/constants';
+import { OfficialUrl } from '@/lib/constants';
 import css from '@/app/global.css?url';
 
 export const Route = createRootRoute({
@@ -26,8 +22,8 @@ export const Route = createRootRoute({
     meta: [
       { charSet: 'utf-8' },
       { name: 'viewport', content: 'width=device-width,initial-scale=1' },
-      { name: 'author', content: 'Sylinko' },
-      { name: 'creator', content: 'Sylinko' },
+      { name: 'author', content: organizationSchema.name },
+      { name: 'creator', content: organizationSchema.name },
     ],
   }),
   shellComponent: Document,
@@ -49,9 +45,6 @@ function Document({ children }: { children: React.ReactNode }) {
     leafRouteId === '__root__' ||
     leafRouteId === '/$lang' ||
     leafRouteId === '/$lang/_site';
-  const localizedTitle = EverywhereTitles[lang] ?? EverywhereTitles.en;
-  const localizedDescription =
-    EverywhereDescriptions[lang] ?? EverywhereDescriptions.en;
 
   return (
     <html lang={lang} suppressHydrationWarning>
@@ -80,18 +73,8 @@ function Document({ children }: { children: React.ReactNode }) {
         <link rel="author" href={OfficialUrl} />
         {!isNotFound && (
           <>
-            <JsonLdScript
-              data={organizationSchema({
-                description: localizedDescription,
-                lang,
-              })}
-            />
-            <JsonLdScript
-              data={websiteSchema({
-                title: localizedTitle,
-                description: localizedDescription,
-              })}
-            />
+            <JsonLdScript data={organizationSchema} />
+            <JsonLdScript data={websiteSchema(lang)} />
           </>
         )}
         {process.env.NODE_ENV !== 'development' && (

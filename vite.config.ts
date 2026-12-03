@@ -8,6 +8,8 @@ import { tanstackStart } from '@tanstack/react-start/plugin/vite';
 import tailwind from '@tailwindcss/vite';
 import { fumadocsMdx } from 'fumadocs-mdx/vite';
 import { staticPaths } from './scripts/static-paths.ts';
+import { movedMarkdown } from './lib/moved-docs.ts';
+import { i18n } from './lib/i18n.ts';
 
 const root = fileURLToPath(new URL('./', import.meta.url))
   .replaceAll('\\', '/')
@@ -78,6 +80,20 @@ const config = defineConfig({
           const output = JSON.parse(await readFile(configPath, 'utf8'));
           output.assets.run_worker_first = runWorkerFirst;
           await writeFile(configPath, JSON.stringify(output));
+          // .md exports bypass the Worker, so their redirects belong to the asset router.
+          const redirects = i18n.languages.flatMap((lang) =>
+            Array.from(
+              movedMarkdown,
+              ([from, to]) => `/${lang}${from} /${lang}${to} 301`
+            )
+          );
+          await writeFile(
+            resolve(
+              builder.environments.client.config.build.outDir,
+              '_redirects'
+            ),
+            redirects.join('\n') + '\n'
+          );
         },
       },
     },

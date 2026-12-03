@@ -194,6 +194,29 @@ for (const [path, target, status] of [
   ['/docs/models', '/zh/docs/models', 307],
   ['/en/docs/', '/en/docs', 301],
   ['/EN-us/docs/', '/en/docs', 301],
+  ['/docs/model-provider?ref=old', '/zh/docs/models?ref=old', 307],
+  ['/en/docs/model-provider', '/en/docs/models', 301],
+  [
+    '/zh-CN/docs/model-provider/openai/?ref=old',
+    '/zh/docs/models?ref=old#preset-mode',
+    301,
+  ],
+  [
+    '/en/docs/model-provider/ollama',
+    '/en/docs/models#local-and-custom-endpoints',
+    301,
+  ],
+  ['/zh/docs/quick-start', '/zh/docs#get-started', 301],
+  [
+    '/en/docs/chat-tools/windows-specific/everything',
+    '/en/docs/chat-tools/platform-specific/everything',
+    301,
+  ],
+  [
+    '/zh/docs/model-provider/openai.md?ref=old',
+    '/zh/docs/models.md?ref=old',
+    301,
+  ],
 ] as const) {
   const response = await get(path, {
     ...markdownHeaders,
@@ -201,8 +224,8 @@ for (const [path, target, status] of [
   });
   assert.equal(response.status, status, path);
   assert.equal(
-    new URL(response.headers.get('Location')!, origin).pathname,
-    target,
+    new URL(response.headers.get('Location')!, origin).href,
+    new URL(target, origin).href,
     path
   );
   await response.body?.cancel();
@@ -211,6 +234,7 @@ for (const [path, target, status] of [
 for (const path of [
   '/en/missing-page',
   '/en/docs/missing-page',
+  '/en/docs/model-provider/unknown',
   '/en/docs/missing-page.md',
   '/zh/docs/missing-page.md',
 ]) {
