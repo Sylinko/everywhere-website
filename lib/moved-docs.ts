@@ -1,6 +1,7 @@
-// Public guides merged or renamed in 0.9.0. Unknown paths still return 404.
+// Former public document URLs. Unknown paths still return 404.
 const presetMode = '/docs/models#preset-mode';
 const pages = new Map<string, string>([
+  ['/docs/community', '/docs/community/contributor'],
   ['/docs/quick-start', '/docs#get-started'],
   ['/docs/model-provider', '/docs/models'],
   ['/docs/model-provider/anthropic', presetMode],

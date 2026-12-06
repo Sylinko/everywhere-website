@@ -24,6 +24,10 @@ export const Route = createFileRoute('/$lang/_site/pricing/')({
         lang === 'zh'
           ? '选择适合您的 Everywhere 计划。无论是在网页间、文档里，还是奇思妙想的瞬间，总有一个计划契合您的脚步。'
           : "Choose the Everywhere plan that fits you. From web pages to documents and every spark of genius in between—there's a plan designed to keep up with you.",
+      seoDescription:
+        lang === 'zh'
+          ? '比较 Everywhere 免费社区版与 Starter、Plus、Pro 订阅的价格、每月积分、可用模型和联网搜索次数，了解何时适合用自己的 API 密钥。'
+          : undefined,
       image: getSiteOgImageUrl(lang, 'pricing'),
     }),
   component: () => (

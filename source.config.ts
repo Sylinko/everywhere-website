@@ -4,12 +4,14 @@ import { defineConfig, defineDocs } from 'fumadocs-mdx/config';
 import lastModified from 'fumadocs-mdx/plugins/last-modified';
 import { llmMarkdownOptions, remarkLLMUrls } from './lib/llm-markdown';
 
-// You can customise Zod schemas for frontmatter and `meta.json` here
-// see https://fumadocs.dev/docs/mdx/collections
+const documentSchema = pageSchema.extend({
+  seoDescription: pageSchema.shape.description,
+});
+
 export const docs = defineDocs({
   dir: 'content/docs',
   docs: {
-    schema: pageSchema,
+    schema: documentSchema,
     postprocess: {
       includeProcessedMarkdown: llmMarkdownOptions,
     },
@@ -22,7 +24,7 @@ export const docs = defineDocs({
 export const policies = defineDocs({
   dir: 'content/policies',
   docs: {
-    schema: pageSchema,
+    schema: documentSchema,
     postprocess: {
       includeProcessedMarkdown: llmMarkdownOptions,
     },

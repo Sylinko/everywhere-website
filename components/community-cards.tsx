@@ -8,27 +8,6 @@ import { cn } from '@/lib/cn'; // Assuming cn utility exists here
 import { cardVariants } from './common/variants';
 import { GitHubIcon } from '@/components/common/icons';
 
-export interface SocialLink {
-  icon: React.ReactNode;
-  href: string;
-  label?: string; // For a11y
-}
-
-export interface SponsorInfo {
-  platform: string;
-  href: string;
-}
-
-export interface CoreTeamCardProps {
-  avatar?: string;
-  name?: string;
-  github?: string;
-  role: string;
-  links: SocialLink[];
-  sponsor?: SponsorInfo;
-  className?: string; // allow overrides
-}
-
 export interface CommunityMemberCardProps {
   avatar?: string;
   name?: string;
@@ -88,64 +67,6 @@ const AvatarImage = ({
         onLoad={() => setLoading(false)}
       />
     </>
-  );
-};
-
-export const CoreTeamCard: React.FC<CoreTeamCardProps> = ({
-  avatar,
-  name,
-  github,
-  role,
-  links,
-  className,
-}) => {
-  const displayAvatar =
-    avatar ?? (github ? `https://github.com/${github}.png` : '');
-  const displayName = name ?? github;
-
-  return (
-    <div
-      className={cn(
-        cardVariants(),
-        'flex flex-row items-center gap-4',
-        className
-      )}
-    >
-      <div className="relative size-18 shrink-0 overflow-hidden rounded-full">
-        {displayAvatar && (
-          <AvatarImage
-            src={displayAvatar}
-            alt={displayName || 'User'}
-            size={72}
-          />
-        )}
-      </div>
-
-      <div className="flex min-w-0 flex-col gap-2">
-        <div className="flex flex-col items-baseline">
-          <p className="mt-0 mb-0 truncate text-lg font-semibold">
-            {displayName}
-          </p>
-          <p className="text-fd-muted-foreground mt-0 mb-1 truncate text-xs">
-            {role}
-          </p>
-        </div>
-        <div className="flex items-center gap-3">
-          {links.map((link, idx) => (
-            <Link
-              key={idx}
-              href={link.href}
-              target="_blank"
-              rel="noopener"
-              className="text-muted-foreground hover:text-foreground transition-colors"
-              aria-label={link.label}
-            >
-              {link.icon}
-            </Link>
-          ))}
-        </div>
-      </div>
-    </div>
   );
 };
 

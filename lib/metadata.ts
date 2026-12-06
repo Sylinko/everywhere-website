@@ -36,6 +36,7 @@ interface HeadOptions {
   path: string;
   title: string;
   description?: string;
+  seoDescription?: string;
   image: string;
   languages?: readonly string[];
   article?: boolean;
@@ -47,6 +48,7 @@ export function pageHead({
   path,
   title,
   description,
+  seoDescription = description,
   image,
   languages,
   article,
@@ -68,7 +70,7 @@ export function pageHead({
   return {
     meta: [
       { title: fullTitle },
-      { name: 'description', content: description },
+      { name: 'description', content: seoDescription },
       { name: 'robots', content: robots },
       {
         name: 'googlebot',

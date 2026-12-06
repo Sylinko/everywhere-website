@@ -13,6 +13,8 @@ pnpm dev
 
 Open [localhost:3000](http://localhost:3000). Edit documentation in `content/docs/{en,zh}/` and legal policies in `content/policies/{en,zh}/`. Routes live in `src/routes/` and shared page code in `src/features/`.
 
+To change a document’s search description without rewriting its visible introduction or social preview, set `seoDescription` in its MDX frontmatter. Pages without an override use `description` for all three.
+
 Page URLs start with `/en` or `/zh`. If the prefix is missing, the site redirects to the same path using the browser's preferred language, defaulting to English. If the browser prefers Chinese, for example, `/pricing` redirects to `/zh/pricing`, while `/en/pricing` stays in English. API and static asset URLs do not need a language prefix.
 
 ## Build and verify

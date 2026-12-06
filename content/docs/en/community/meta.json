@@ -4,7 +4,6 @@
   "icon": "Atom",
   "root": true,
   "pages": [
-    "index",
     "contributor",
     "support",
     "license",

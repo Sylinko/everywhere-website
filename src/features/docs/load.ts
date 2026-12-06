@@ -65,6 +65,7 @@ const getPage = createServerFn({ method: 'GET' })
       title: page.data.title,
       seoTitle: getDocSeoTitle(lang, section, slugs, page.data.title),
       description: page.data.description,
+      seoDescription: page.data.seoDescription,
       full: page.data.full,
       dateModified: page.data.lastModified?.toISOString(),
       image:

@@ -196,7 +196,7 @@ export function SiteLayout({
             type: 'main',
             on: 'menu',
             text: texts.community.text,
-            url: getLocalePath(lang, 'docs/community'),
+            url: getLocalePath(lang, 'docs/community/contributor'),
             icon: <IconUsers aria-hidden="true" />,
           },
           {
@@ -272,7 +272,7 @@ export function SiteLayout({
             type: 'main',
             on: 'nav',
             text: texts.community.text,
-            url: getLocalePath(lang, 'docs/community'),
+            url: getLocalePath(lang, 'docs/community/contributor'),
             icon: <IconUsers aria-hidden="true" />,
           },
           {

@@ -194,6 +194,8 @@ for (const [path, target, status] of [
   ['/docs/models', '/zh/docs/models', 307],
   ['/en/docs/', '/en/docs', 301],
   ['/EN-us/docs/', '/en/docs', 301],
+  ['/en/docs/community', '/en/docs/community/contributor', 301],
+  ['/zh/docs/community.md', '/zh/docs/community/contributor.md', 301],
   ['/docs/model-provider?ref=old', '/zh/docs/models?ref=old', 307],
   ['/en/docs/model-provider', '/en/docs/models', 301],
   [
