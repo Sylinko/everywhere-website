@@ -2,6 +2,7 @@ import {
   getLanguageAlternates,
   getLocalePath,
   getOpenGraphLocale,
+  i18n,
 } from './i18n';
 export const baseUrl =
   process.env.NODE_ENV === 'development'
@@ -67,6 +68,14 @@ export function pageHead({
       );
   const robots = noindex ? 'noindex, nofollow' : 'index, follow';
   const fullTitle = title.includes(siteName) ? title : `${title} | ${siteName}`;
+  const alternateOgLocales = noindex
+    ? []
+    : (languages ?? i18n.languages)
+        .filter((l) => l !== lang)
+        .map((l) => ({
+          property: 'og:locale:alternate',
+          content: getOpenGraphLocale(l),
+        }));
   return {
     meta: [
       { title: fullTitle },
@@ -86,10 +95,12 @@ export function pageHead({
         'og:site_name': siteName,
         'og:type': article ? 'article' : 'website',
         'og:image': picture,
+        'og:image:type': 'image/png',
         'og:image:width': '1200',
         'og:image:height': '630',
         'og:image:alt': title,
       }).map(([property, content]) => ({ property, content })),
+      ...alternateOgLocales,
       ...Object.entries({
         'twitter:card': 'summary_large_image',
         'twitter:site': '@everywhere_team',
@@ -97,6 +108,7 @@ export function pageHead({
         'twitter:title': fullTitle,
         'twitter:description': description,
         'twitter:image': picture,
+        'twitter:image:alt': title,
       }).map(([name, content]) => ({ name, content })),
     ],
     links: [
