@@ -12,8 +12,8 @@ export const Route = createFileRoute('/$lang/_site/')({
       description: EverywhereDescriptions[lang],
       seoDescription:
         lang === 'zh'
-          ? 'Everywhere 是一键呼出的桌面 AI 助手。选中文字或让它读取当前屏幕，就能在原来的应用里总结网页、解释报错，也可以选择适合自己的 AI 模型。'
-          : undefined,
+          ? 'Everywhere 是一个可以随处唤起的桌面 AI Agent：平时安静待在系统托盘，按键或划词即可读取当前上下文，调用本地文件、终端、OfficeCLI 与社区模组完成真实任务。'
+          : 'Everywhere is a lightweight desktop AI agent you can summon anywhere by shortcut or text selection to read on-screen context and carry tasks through with tools, OfficeCLI, subagents, and mods.',
       image: getSiteOgImageUrl(lang, 'home'),
     }),
   component: () => <Home lang={Route.useParams().lang} />,

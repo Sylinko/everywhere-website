@@ -7,7 +7,6 @@ import {
   NavbarMenuTrigger,
 } from 'fumadocs-ui/layouts/home/navbar';
 import { Footer } from '@/components/footer';
-import { buttonVariants } from '@/components/common/variants';
 import Link from 'fumadocs-core/link';
 import Image from '@/components/site-image';
 import {
@@ -22,7 +21,6 @@ import {
   IconRss,
   type TablerIcon,
 } from '@tabler/icons-react';
-import { cn } from '@/lib/cn';
 import { getLocalePath } from '@/lib/i18n';
 import { AccountUrl } from '@/lib/constants';
 
@@ -155,10 +153,7 @@ export function SiteLayout({
                 external
                 data-track-event="docs_cloud_signup_click"
                 data-track-section="navbar"
-                className={cn(
-                  buttonVariants({ size: 'sm' }),
-                  'gap-1.5 rounded-xl sm:hidden'
-                )}
+                className="inline-flex items-center justify-center gap-1.5 rounded-2xl bg-[#0F6FE0] px-3 py-1.5 text-sm font-medium text-white shadow-xs transition-colors hover:bg-[#0B5FC4] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0F6FE0] sm:hidden dark:bg-[#1E82F0] dark:hover:bg-[#3692F6]"
               >
                 <IconLogin aria-hidden="true" className="size-4" />
                 {texts.login.text}
@@ -291,10 +286,7 @@ export function SiteLayout({
                 external
                 data-track-event="docs_cloud_signup_click"
                 data-track-section="navbar"
-                className={cn(
-                  buttonVariants({ size: 'sm' }),
-                  'ml-2 hidden min-w-24 gap-1.5 rounded-xl px-4 sm:inline-flex lg:hidden'
-                )}
+                className="ml-2 hidden min-w-24 items-center justify-center gap-1.5 rounded-2xl bg-[#0F6FE0] px-4 py-1.5 text-sm font-medium text-white shadow-xs transition-colors hover:bg-[#0B5FC4] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0F6FE0] sm:inline-flex lg:hidden dark:bg-[#1E82F0] dark:hover:bg-[#3692F6]"
               >
                 <IconLogin aria-hidden="true" className="size-4" />
                 {texts.login.text}
@@ -312,10 +304,7 @@ export function SiteLayout({
                 external
                 data-track-event="docs_cloud_signup_click"
                 data-track-section="navbar"
-                className={cn(
-                  buttonVariants({ size: 'sm' }),
-                  'ml-3 min-w-24 gap-1.5 rounded-xl px-4'
-                )}
+                className="ml-3 inline-flex min-w-24 items-center justify-center gap-1.5 rounded-2xl bg-[#0F6FE0] px-4 py-1.5 text-sm font-medium text-white shadow-xs transition-colors hover:bg-[#0B5FC4] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0F6FE0] dark:bg-[#1E82F0] dark:hover:bg-[#3692F6]"
               >
                 <IconLogin aria-hidden="true" className="size-4" />
                 {texts.login.text}

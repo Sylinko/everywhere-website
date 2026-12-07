@@ -34,13 +34,13 @@ export const QQGroupUrl = 'https://aka.sylinko.com/everywhere-qq-group';
 export const DiscordUrl = 'https://aka.sylinko.com/everywhere-discord';
 
 export const EverywhereTitles: Record<string, string> = {
-  en: 'Everywhere — On-Screen Desktop AI Assistant',
-  zh: 'Everywhere — 一键呼出的桌面 AI 助手',
+  en: 'Everywhere — Desktop AI Agent You Can Summon Anywhere',
+  zh: 'Everywhere — 随处唤起的桌面 AI Agent',
 };
 
 export const EverywhereDescriptions: Record<string, string> = {
-  en: 'Everywhere is an intuitive AI that works seamlessly alongside you. It grasps your on-screen context and assists instantly via a shortcut, hidden until needed.',
-  zh: '探索 Everywhere：一款具备情境感知能力的交互式 AI 助手。呼之即来，秒懂你的屏幕，即刻提供协助。',
+  en: 'Everywhere is a lightweight desktop AI agent that sits quietly in your tray until summoned — start from your active window, selected text, or files and carry tasks through with tools and subagents.',
+  zh: 'Everywhere 是一个可以随处唤起的桌面 AI Agent。围绕当前屏幕、选中文本和本地文件直接开始对话，借助工具、子代理与计算机操作解决各类问题。',
 };
 
 // ── Sitemap configuration ────────────────────────────────────────────────
@@ -49,7 +49,7 @@ export interface StaticPageConfig {
   path: string;
   priority: number;
   changeFrequency:
-  'always' | 'hourly' | 'daily' | 'weekly' | 'monthly' | 'yearly' | 'never';
+    'always' | 'hourly' | 'daily' | 'weekly' | 'monthly' | 'yearly' | 'never';
 }
 
 /** Marketing / product pages that live outside the docs tree. */

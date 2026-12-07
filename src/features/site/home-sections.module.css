@@ -3,9 +3,21 @@
     transform: translateX(0);
   }
   to {
-    transform: translateX(-33.33%);
+    transform: translateX(-33.3333%);
   }
 }
+
+.marqueeGroup:hover .providerMarquee,
+.marqueeGroup[data-paused='true'] .providerMarquee {
+  animation-play-state: paused;
+}
+
 .providerMarquee {
-  animation: infinite-scroll var(--animation-duration) linear infinite;
+  transform: translateX(0);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .providerMarquee {
+    animation: infinite-scroll var(--animation-duration, 50s) linear infinite;
+  }
 }
