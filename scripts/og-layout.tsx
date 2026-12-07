@@ -144,9 +144,9 @@ function HomeHeroScrim() {
       <rect width={OG_WIDTH} height={OG_HEIGHT} fill="url(#home-left-scrim)" />
       <rect
         x="0"
-        y={OG_HEIGHT - 160}
+        y={OG_HEIGHT - 210}
         width={OG_WIDTH}
-        height={160}
+        height={210}
         fill="url(#home-bottom-veil)"
       />
     </svg>
@@ -299,7 +299,7 @@ export async function createSiteOgResponse(options: SiteOgOptions) {
           justifyContent: 'space-between',
           width: OG_WIDTH,
           height: OG_HEIGHT,
-          padding: '48px 64px',
+          padding: '44px 64px 104px 64px',
           boxSizing: 'border-box',
           backgroundColor: '#1e5599',
           color: '#ffffff',
@@ -358,7 +358,7 @@ export async function createSiteOgResponse(options: SiteOgOptions) {
             display: 'flex',
             flexDirection: 'column',
             justifyContent: 'center',
-            width: isZh ? 550 : 610,
+            width: isZh ? 550 : 650,
             gap: 18,
           }}
         >
@@ -367,7 +367,7 @@ export async function createSiteOgResponse(options: SiteOgOptions) {
               display: 'flex',
               flexDirection: 'column',
               gap: 6,
-              fontSize: isZh ? 50 : 38,
+              fontSize: isZh ? 50 : 37,
               fontWeight: 700,
               lineHeight: 1.18,
               letterSpacing: '-0.025em',
@@ -477,7 +477,7 @@ export async function createSiteOgResponse(options: SiteOgOptions) {
           justifyContent: 'space-between',
           width: OG_WIDTH,
           height: OG_HEIGHT,
-          padding: '48px 64px',
+          padding: '44px 64px 104px 64px',
           boxSizing: 'border-box',
           backgroundColor: '#F3F8FF',
           color: '#0F172A',
@@ -549,7 +549,7 @@ export async function createSiteOgResponse(options: SiteOgOptions) {
         justifyContent: 'space-between',
         width: OG_WIDTH,
         height: OG_HEIGHT,
-        padding: '48px 64px',
+        padding: '44px 64px 104px 64px',
         boxSizing: 'border-box',
         backgroundColor: '#F3F8FF',
         color: '#0F172A',
@@ -825,7 +825,7 @@ export async function createDocsOgResponse(options: DocsOgOptions) {
         justifyContent: 'space-between',
         width: OG_WIDTH,
         height: OG_HEIGHT,
-        padding: '48px 64px',
+        padding: '44px 64px 104px 64px',
         boxSizing: 'border-box',
         backgroundColor: '#F3F8FF',
         color: '#0F172A',
